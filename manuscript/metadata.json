@@ -1,0 +1,15 @@
+{
+  "id": "hardin203980",
+  "revision": 2,
+  "problem_ids": ["hardin203980", "hardin203981"],
+  "topic": "Recurrences and generating functions for canonical three-color arrays with unequal diagonal pairs",
+  "title": "Hardin's five-column arrays: the empirical recurrence and Barker's generating function",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove both empirical formulas in the FORMULA section of OEIS A203980, revision 9: the fourth-order recurrence for Hardin's five-column arrays and Colin Barker's generating function. The diagonal constraints preserve checkerboard parity. A two-state transfer for the two-cell halves of the rows explains the denominator and its minimal order four. We also settle the remaining empirical formulas and recurrence orders listed in Hardin's companion table.",
+  "summary": "A two-state transfer proves Barker's generating function and minimal recurrence order four at width five. All seven empirical columns listed in OEIS A203984 are settled. HardinA203980Strip.result and HardinA203981Strip.result prove the respective width-five and width-six recurrences in Lean. The width-six generating function, minimal orders six, fifteen and forty-five, and the width-seven and width-eight recurrences follow from a written Gram-matrix argument and finite integer certificates.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980Strip.lean"
+}

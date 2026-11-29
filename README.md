@@ -1,9 +1,25 @@
-# Mathesis paper template
+# Hardin's five-column arrays: the empirical recurrence and Barker's generating function
 
-One repository for one exact Mathesis paper version. This template has no selected paper and no example books.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+We prove both empirical formulas in the FORMULA section of OEIS A203980, revision 9: the fourth-order recurrence for Hardin's five-column arrays and Colin Barker's generating function. The diagonal constraints preserve checkerboard parity. A two-state transfer for the two-cell halves of the rows explains the denominator and its minimal order four. We also settle the remaining empirical formulas and recurrence orders listed in Hardin's companion table.
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 2
+- Mathesis record: [hardin203980](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin203980?version=2)
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `bash docs/layer-mathesis/mathesis fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+## How to cite
+
+Haobo Ma, Wenlin Zhang (2026). Hardin's five-column arrays: the empirical recurrence and Barker's generating function. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin203980?version=2
+
+## Statement progress
+
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980Strip.lean) | No public receipt |
+| Theorem (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980Strip.lean) | No public receipt |
+
+## Contributions
+
+Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).

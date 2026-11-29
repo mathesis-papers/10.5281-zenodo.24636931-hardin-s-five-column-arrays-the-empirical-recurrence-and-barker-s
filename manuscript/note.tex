@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Hardin's five-column arrays: the empirical recurrence and Barker's generating function},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Enumerative combinatorics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Hardin's five-column arrays: the empirical recurrence and Barker's generating function}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove both empirical formulas in the FORMULA section of OEIS A203980, revision 9: the fourth-order recurrence for Hardin's five-column arrays and Colin Barker's generating function.
+The diagonal constraints preserve checkerboard parity. A two-state transfer for the two-cell halves of the rows explains the denominator and its minimal order four. We also settle the remaining empirical formulas and recurrence orders listed in Hardin's companion table.
+\end{abstract}
+
+\section{The count and the formulas}
+For $n\ge 1$, let $a_n$ count $(n+1)\times5$ arrays over $\{0,1,2\}$ in which both diagonal pairs of each contiguous $2\times2$ block have unequal entries. There are no horizontal or vertical constraints. In row-major order, a color can appear only after all smaller colors have appeared; a color need not occur. Hardin's sequence~\cite{hardin} is column $k=4$ of his table A203984~\cite{parent}, where the width is $k+1$. The recurrence is listed as empirical in both entries. The generating function is credited to Barker in A203980.
+
+Transfer matrices for rectangular square-lattice strips are developed by Salas and Sokal~\cite[\S\,3]{salassokal}. Here the diagonal bonds instead split the array into two strips with alternating row shapes. Counting their colorings requires only a matrix on two pair types.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge5$,
+\begin{equation}\label{eq:rec}
+a_n=15a_{n-1}-270a_{n-3}+324a_{n-4},
+\end{equation}
+with $a_1=384$, $a_2=5184$, $a_3=69984$ and $a_4=956448$. Thus
+\begin{equation}\label{eq:gf}
+\sum_{n\ge1}a_n x^n=\frac{96x(4-6x-81x^2+108x^3)}{(1-15x+18x^2)(1-18x^2)}.
+\end{equation}
+No homogeneous constant-coefficient recurrence over $\mathbb Q$ of order less than four holds for all sufficiently large $n$.
+\end{theorem}
+
+\section{A two-state transfer}\label{sec:transfer}
+First count labeled arrays with no first-appearance restriction. Each array with at least two rows uses at least two colors, because it has a diagonal bond. Only the identity permutation of $\{0,1,2\}$ can fix two colors. Each orbit therefore has six elements and has a unique row-major representative, obtained by naming colors in order of first appearance. The labeled count is $6a_n$.
+
+The columns of odd index in a row form a triple $s=(s_1,s_2,s_3)$; the even columns form a pair $p=(p_1,p_2)$. Across two rows the pairs interact only with the triples, in each direction. Write $p\sim s$ if $p_1$ differs from $s_1,s_2$ and $p_2$ differs from $s_2,s_3$. These are exactly the constraints between a pair and the adjacent triple. The two parity classes, each given by row index plus column index modulo two, have no bonds between them.
+
+For functions $h$ of pairs and $g$ of triples put
+\[
+(C h)(s)=\sum_{p\sim s} h(p),\qquad (B g)(p)=\sum_{s\sim p}g(s).
+\]
+Let $V$ be the real functions of pairs constant on each of the two types $E$ (equal) and $D$ (distinct). Color-permutation symmetry makes $V$ invariant under $BC$. On $V$, in the order $E,D$, let $Q=BC|_V$. To compute its entries, the number of triples compatible with both $p=(u,v)$ and $p'=(u',v')$ is
+\begin{equation}\label{eq:local}
+(3-|\{u,u'\}|)(3-|\{u,v,u',v'\}|)(3-|\{v,v'\}|).
+\end{equation}
+For a fixed pair $00$ or $01$, summing this expression over pairs of each type gives the table (the notation $ij$ denotes $(i,j)$):
+\[
+\begin{array}{c|rrr|rrrrrr|rr}
+p\backslash p' & 00&11&22 & 01&02&10&12&20&21 & \sum E &\sum D\\\hline
+00 &8&1&1 &2&2&2&0&2&0&10&8\\
+01 &2&2&0 &4&0&1&0&0&0&4&5
+\end{array}
+\qquad Q=\begin{pmatrix}10&8\\4&5\end{pmatrix}.
+\]
+Also $w=B\mathbf{1}_S\in V$ has values $(8,4)^{\mathsf T}$, where $\mathbf{1}_S$ is the constant-one function on triples: the outer triple cells each have two choices and the middle cell has two or one according to the type of the pair. Write $\mathbf{1}_P$ for the constant-one function on pairs and $u=(3,6)$ for the row vector counting pairs of each type.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $L$ be the row-transfer operator on functions of $(s,p)$, given by summing over $(s',p')$ with $s'\sim p$ and $p'\sim s$. Then $L^n\mathbf{1}$ counts continuations by $n$ rows from each first row, so summing it over first rows gives $6a_n$ for $n\ge1$. After one step we have
+\[
+(L\mathbf{1})(s,p)=(C\mathbf{1}_P)(s)w(p).
+\]
+The eigenvalues $\lambda_1,\lambda_2$ of $Q$ are distinct real roots of $z^2-15z+18$ and have product $18$. Choose a basis of eigenfunctions $e_i\in V$ with $BCe_i=\lambda_i e_i$. The functions $F_{ij}(s,p)=(Ce_i)(s)e_j(p)$ span a subspace containing $L\mathbf{1}$, since $\mathbf{1}_P,w\in V$. Separating the two sums in $L$ gives
+\[
+L F_{ij}=(Ce_j)(s)(BCe_i)(p)=\lambda_i F_{ji}.
+\]
+The polynomial $z^2-15z+18$ consequently annihilates $F_{11},F_{22}$ under $L$, and $z^2-18$ annihilates $F_{12},F_{21}$. Their product $z^4-15z^3+270z-324$ annihilates $L\mathbf{1}$. Applying $L^{n-5}$ and summing over first rows yields~\eqref{eq:rec} for $n\ge5$.
+
+For the starting values, count the two parity classes separately. If $n=2k+1$ ($k\ge0$), each class has one end of each type (pair or triple). Starting from the pair end gives $uQ^k w$ choices for each, so $6a_{2k+1}=(uQ^k w)^2$. If $n=2k$ ($k\ge1$), the pair-ended class has $uQ^k\mathbf{1}_P$ choices. For the triple-ended class, fix the first pair. The first triple has $w(p)$ choices, and continuing to the final triple gives $(Q^{k-1}w)(p)$ choices. Thus
+\[
+6a_{2k}=(uQ^k\mathbf{1}_P)\,u\operatorname{diag}(w)Q^{k-1}w,
+\]
+where $\operatorname{diag}(w)$ is diagonal with the two entries of $w$. Substitution for $n=1,2,3,4$ gives the stated values. Multiplying the series by $1-15x+270x^3-324x^4$ leaves precisely the numerator in~\eqref{eq:gf}.
+
+For minimality, the cubic factor $4-6x-81x^2+108x^3$ of the numerator has remainders $(7-9x)/2$ and $-1/2$ modulo $1-15x+18x^2$ and $1-18x^2$, respectively. Neither shares a root with the corresponding quadratic (in particular $7/9$ is not a root of the first). The factor $x$ cannot cancel either. Any eventual recurrence of order $r$ would give a polynomial of degree at most $r$ whose product with the series is a polynomial, so the reduced denominator of degree four forces $r\ge4$.
+\end{proof}
+
+\section{Narrower columns of the same table}
+The same parity split gives the formulas for $k=1,2,3$ of A203984. The factor of six for row-major labels still applies for these widths and $n\ge1$.
+\begin{itemize}
+\item Width two: there are two paths, each with $3\cdot2^n$ labeled colorings, giving $6\cdot4^{n-1}$ after division by six.
+\item Width three: a parity class alternates a singleton with a pair. A fixed singleton admits four pairs. Two prescribed singletons have four common pairs when equal and one when distinct, so from any singleton there are six two-step continuations. For $n=2k+1$ each class has $12\cdot6^k$ colorings. For $n=2k$, $k\ge1$, the singleton-ended class has $3\cdot6^k$, and the pair-ended class has $3\cdot4^2\cdot6^{k-1}$ (choose the first singleton, the first pair, the successive singletons with their intervening pairs, and the last pair). Both cases give $4\cdot6^n$ after multiplication and division by six.
+\item Width four: each half-row is a pair. The bonds linking consecutive pairs form a path with four vertices. In the order $E,D$, the transfer has rows $(2,2)$ and $(1,1)$: for an equal pair both next cells may independently choose either other color; for a distinct pair the cell adjacent to both colors is forced and the other cell has one choice equal to it and one distinct. Reversing the roles of the two pairs gives the same counts. This matrix $M$ satisfies $M^2=3M$, and $uM\mathbf{1}_P=24$. Squaring the class count and dividing by six gives $96\cdot9^{n-1}$.
+\end{itemize}
+
+\section{Wider columns of the same table}
+Let $b_w(n)$ be the canonical count at width $w$, so $b_w(n)=T(n,w-1)$ in A203984. At widths six through eight the two parity classes are still independent, but their half-rows have more than two color types. A Gram matrix turns a finite computation into an all-index recurrence and a proof of minimality.
+
+\begin{theorem}\label{thm:wider}
+For $n\ge7$, the width-six counts satisfy
+\begin{align*}
+b_6(n)={}&25b_6(n-1)-45b_6(n-2)-963b_6(n-3)\\
+         &+2025b_6(n-4)+3645b_6(n-5)-6561b_6(n-6).
+\end{align*}
+The recurrences in the FORMULA entries of A203982 and A203983~\cite{wider} hold for $n\ge16$ and $n\ge46$, respectively. The least eventual homogeneous constant-coefficient recurrence orders over $\mathbb Q$ at widths six, seven and eight are $6$, $15$ and $45$. The width-six generating function in A203981~\cite{wider} is
+\[
+\sum_{n\ge1}b_6(n)x^n=
+\frac{96x(16-76x-819x^2+2124x^3+3321x^4-6561x^5)}{(1-25x+90x^2-81x^3)(1-45x^2-81x^3)}.
+\]
+\end{theorem}
+
+\begin{proof}
+For fixed width $w$, let $A$ be the symmetric $0$--$1$ matrix of compatible successive labeled rows. Its rows and columns are indexed by all $3^w$ labeled rows. Put $c_n=\mathbf1^\mathsf{T}A^n\mathbf1$; the orbit argument gives $c_n=6b_w(n)$ for $n\ge1$. The matrix
+\[
+H_r=(c_{2+i+j})_{0\le i,j<r}
+\]
+is the Gram matrix of the vectors $A\mathbf1,\ldots,A^r\mathbf1$. If $H_r$ has nonzero determinant and $H_{r+1}$ is singular, the first $r$ vectors are independent and the next is their linear combination over $\mathbb Q$. Multiplying this relation by successive powers of $A$ gives a scalar recurrence of order $r$ valid starting at $n=r+1$.
+
+For the lower bound, an eventual recurrence with polynomial $f$ implies
+$\|f(A)A^m\mathbf1\|^2=0$ for sufficiently large $m$: expand the norm as a sum of $c_{2m+i+j}$ with coefficients $f_i f_j$, and sum first over $j$. Since $A$ is real symmetric, $\ker A^m=\ker A$ for $m\ge1$. Thus $f(A)A\mathbf1=0$. Independence of the first $r$ vectors forces $\deg f\ge r$.
+
+The finite certificate uses the following counts. For each parity of column indices, take one representative of each half-row type, writing labels in first-appearance order. For a representative $p$ on one side and a type $s$ on the other, the transfer entry is the number of labeled half-rows of type $s$ that differ from $p$ at every cross-row pair of columns at distance one. Multiply these alternating transfer matrices into the all-ones vectors; weight each initial type by its number of labelings and multiply the two parity counts to obtain $c_n$. The accompanying exact integer computation gives:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Width $w$ & $r$ & $\det H_r$ & $\det H_{r+1}$ \\
+\midrule
+6 & 6  & positive & 0 \\
+7 & 15 & positive & 0 \\
+8 & 45 & positive & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the three widths the same counts give $\|f(A)A\mathbf1\|^2=0$, where $f(z)=z^r-\sum_{j=1}^r d_j z^{r-j}$ and $(d_j)$ are the coefficients in the corresponding FORMULA entry. Applying this identity to successive powers of $A$ proves the recurrences with those coefficients. At width six the denominator displayed above is $x^6 f(1/x)$. Multiplying by the series, only the first six terms can contribute, and the finite calculation gives the displayed numerator.
+\end{proof}
+
+\section*{Proof coverage}
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980Strip.lean}{\texttt{HardinA203980Strip.result}} proves~\eqref{eq:rec} for the literal canonical count at all indices $n\ge5$. In that file \texttt{counting\_bridge} identifies six times the canonical count with the labeled transfer for $n\ge1$. The declaration \href{https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980StripCertificate.lean}{\texttt{finite\_certificate}} proves a terminal-vector identity for the eight-class matrix defined in \href{https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980StripData.lean}{\texttt{HardinA203980StripData.lean}}. The parity reduction, the starting values, the generating function and its minimality, and the narrower-column formulas have written proofs. Theorem~\ref{thm:wider} combines a written Gram-matrix argument with finite integer certificates. The accompanying checker also compares the width-five count with Hardin's tabulation.
+
+The Lean declaration \href{https://github.com/the-omega-institute/trureturing/blob/8a3f20fbde61f3e07c7a7a966c073c8e0ac39350/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203981Strip.lean}{\texttt{HardinA203981Strip.result}} proves the width-six recurrence for $n\ge7$. The width-six generating function and the minimality and width-seven and width-eight claims follow from the written argument and finite certificates of Theorem~\ref{thm:wider}.
+
+\clearpage
+\begin{thebibliography}{4}
+\bibitem{hardin} R.~H. Hardin, \emph{OEIS A203980: Five-column arrays avoiding equal diagonal or antidiagonal pairs}, The On-Line Encyclopedia of Integer Sequences, entry created 9 January 2012; revision 9, 6 June 2018, FORMULA and linked table. Generating function contributed by Colin Barker. \url{https://oeis.org/A203980}.
+\bibitem{parent} R.~H. Hardin, \emph{OEIS A203984: Arrays avoiding equal diagonal or antidiagonal pairs by height and width}, The On-Line Encyclopedia of Integer Sequences, entry created 9 January 2012; revision 9, 3 October 2025, FORMULA for columns $1$--$7$. \url{https://oeis.org/A203984}.
+\bibitem{salassokal} J.~Salas and A.~D. Sokal, \emph{Transfer matrices and partition-function zeros for antiferromagnetic Potts models I. General theory and square-lattice chromatic polynomial}, J. Stat. Phys. \textbf{104} (2001), 609--699. \href{https://doi.org/10.1023/A:1010376605067}{doi:10.1023/A:1010376605067}; \href{https://arxiv.org/abs/cond-mat/0004330v2}{arXiv:cond-mat/0004330v2}.
+\bibitem{wider} R.~H. Hardin, \emph{OEIS A203981, A203982 and A203983: Six-, seven- and eight-column arrays}, The On-Line Encyclopedia of Integer Sequences, revision 9 of each entry, FORMULA. Generating function in A203981 contributed by Colin Barker, 6 June 2018. \href{https://oeis.org/A203981}{A203981}, \href{https://oeis.org/A203982}{A203982}, \href{https://oeis.org/A203983}{A203983}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

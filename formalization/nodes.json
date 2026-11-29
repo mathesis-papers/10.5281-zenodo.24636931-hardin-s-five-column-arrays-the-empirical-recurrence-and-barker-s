@@ -1,0 +1,78 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:hardin203980:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "b49553d10fa7d124749c36dfcd24c77dbe305e47",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980Strip.lean"
+      },
+      "lineage": "collected:hardin203980:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin203980",
+      "scope": "in_scope",
+      "statement": "For every $n\\ge5$,\n\\begin{equation}\na_n=15a_{n-1}-270a_{n-3}+324a_{n-4},\n\\end{equation}\nwith $a_1=384$, $a_2=5184$, $a_3=69984$ and $a_4=956448$. Thus\n\\begin{equation}\n\\sum_{n\\ge1}a_n x^n=\\frac{96x(4-6x-81x^2+108x^3)}{(1-15x+18x^2)(1-18x^2)}.\n\\end{equation}\nNo homogeneous constant-coefficient recurrence over $\\mathbb Q$ of order less than four holds for all sufficiently large $n$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's five-column arrays: the empirical recurrence and Barker's generating function",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin203980"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:hardin203980:2:s2",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "b49553d10fa7d124749c36dfcd24c77dbe305e47",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b49553d10fa7d124749c36dfcd24c77dbe305e47/D5/S3/StatisticalMechanics/Potts/DiagonalStripDefects/HardinA203980Strip.lean"
+      },
+      "lineage": "collected:hardin203980:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin203980",
+      "scope": "in_scope",
+      "statement": "For $n\\ge7$, the width-six counts satisfy\n\\begin{align*}\nb_6(n)={}&25b_6(n-1)-45b_6(n-2)-963b_6(n-3)\\\\\n         &+2025b_6(n-4)+3645b_6(n-5)-6561b_6(n-6).\n\\end{align*}\nThe recurrences in the FORMULA entries of A203982 and A203983~\\cite{wider} hold for $n\\ge16$ and $n\\ge46$, respectively. The least eventual homogeneous constant-coefficient recurrence orders over $\\mathbb Q$ at widths six, seven and eight are $6$, $15$ and $45$. The width-six generating function in A203981~\\cite{wider} is\n\\[\n\\sum_{n\\ge1}b_6(n)x^n=\n\\frac{96x(16-76x-819x^2+2124x^3+3321x^4-6561x^5)}{(1-25x+90x^2-81x^3)(1-45x^2-81x^3)}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's five-column arrays: the empirical recurrence and Barker's generating function",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin203980"
+    }
+  ]
+}
